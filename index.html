@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迭代 001 · 看板</title>
+<link rel="stylesheet" href="style.css">
+<aside><strong>ϟ</strong>⌂<br>☑<br>▤<br>♧<br>♙<br>▥<footer>⚙<br>☰</footer></aside>
+<main>
+<header><span class="blue">☑</span> 〉 项目名2 ﹀　│　⭐　☷　　　概要　　 规划　　 需求　　 缺陷　　<b>迭代</b>　　发布　　 测试　　 报表<i></i>◉　 ♧　 ♢　 <em>陈</em></header>
+<header>☷　<span>全部迭代 /</span> 迭代 001 ﹀　│　 概览　 <b>看板</b>　 工作项<i></i><button id="add">＋ 新建 ﹀</button></header>
+<header>⚲ <input id="query" placeholder="搜索" type="search"><select id="filter" aria-label="筛选"><option value="">筛选</option><option>新提交</option><option>进行中</option><option>已完成</option></select><button id="sort">↓ 排序</button>　▥　需求板　 <a href="edit.html" target="_blank">⚙ 设置</a>　　 <span id="total"></span><i></i><button id="wide" title="全屏">⛶</button></header>
+<section><div class="row head"><div>⌄　泳道</div><div>要做 · 30 <small>〈　⋮</small></div><div style="grid-column:span 2">研发 · 30</div><div>发布 · 30</div></div><div id="board"></div></section>
+</main>
+<dialog><form><h3>工作项</h3><input id="titleInput" required maxlength="100" placeholder="任务标题"><select id="lane"><option>泳道 1</option><option>泳道 2</option></select><select id="stage"><option>要做</option><option>研发 · 进行中</option><option>研发 · 已完成</option><option>发布</option></select><button type="button" id="cancel">取消</button><button id="save">保存</button></form></dialog>
+<script src="app.js"></script>
+</html>

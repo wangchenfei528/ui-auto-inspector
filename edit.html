@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看板样式预览</title>
+<style>
+body{margin:0;font:14px sans-serif;color:#394559;height:100vh;display:flex;flex-direction:column}
+form,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+form{padding:14px;gap:20px;border-bottom:1px solid #ddd}
+input,button,a{cursor:pointer;accent-color:#749cf5}
+button,a{border:none;padding:8px 12px;background:#edf3ff;color:#3262bb;border-radius:5px;text-decoration:none}
+iframe{width:100%;flex:1;border:none}
+</style>
+<form><strong>样式预览</strong>
+<label>主题色<input name="accent" type="color" value="#749cf5"></label>
+<label>侧栏<input name="rail" type="color" value="#49515b"></label>
+<label>背景<input name="surface" type="color" value="#fafafa"></label>
+<label>圆角<input name="radius" type="range" min="0" max="24" value="2"></label>
+<label>字号<input name="size" type="range" min="12" max="20" value="14"></label>
+<button type="reset">重置</button><a target="_blank">打开预览链接</a><button type="button" id="download">下载 style.css</button>
+</form>
+<iframe title="看板预览" src="index.html"></iframe>
+<script>
+const form=document.querySelector('form'),frame=document.querySelector('iframe')
+function update(){
+ const params=new URLSearchParams(new FormData(form))
+ for(const [key,value] of params)frame.contentDocument.documentElement.style.setProperty('--'+key,value.startsWith('#')?value:value+'px')
+ document.querySelector('a').href='index.html?'+params
+}
+frame.onload=form.oninput=update
+form.onreset=()=>setTimeout(update)
+document.querySelector('#download').onclick=async()=>{
+ const css=await (await fetch('style.css')).text()
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([css.replace(/:root\s*\{[^}]*\}/,':root { '+frame.contentDocument.documentElement.style.cssText+' }')],{type:'text/css'}))
+ link.download='style.css'
+ link.click()
+}
+</script>
+</html>
