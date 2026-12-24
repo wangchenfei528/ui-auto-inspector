@@ -13,3 +13,4 @@
 @media(max-width:1250px){#topbar label{display:none}#topbar span{margin:0;padding:0 6px}}
 #sub .primary:hover svg{color:white}
 #sub > small{color:#aaa}
+.cards[data-key="0,0,0"] > article:first-child footer small:last-child{color:#aaa}
