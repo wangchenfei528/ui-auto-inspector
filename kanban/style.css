@@ -12,3 +12,4 @@
 #types button:hover{background:#f4f7ff}
 @media(max-width:1250px){#topbar label{display:none}#topbar span{margin:0;padding:0 6px}}
 #sub .primary:hover svg{color:white}
+#sub > small{color:#aaa}
