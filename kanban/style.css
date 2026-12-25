@@ -17,3 +17,16 @@
 .cards[data-key="0,0,0"] > article:first-child footer small:last-child svg{fill:#888}
 
 .s2[data-id="1"] em { background-color: #f6c659; }
+#sub .primary{height:32px;padding:0 14px;gap:4px;background:#6698ff;font-size:14px;line-height:20px}
+#sub .arrow{width:30px;justify-content:center;padding:0;border-left:1px solid #ffffff59}
+#sub .arrow svg{width:12px;height:12px}
+#sub .primary:hover{background:#5286ed}
+#sub .primary:active{background:#4076d7}
+#board{min-width:100%}
+.head{position:sticky}
+#heads{flex:1}
+#heads header{flex-shrink:0}
+.maximize{position:sticky;right:0;flex:none;background:#fafafa}
+.head button.maximize{width:46px;margin-left:-46px;justify-content:center;padding:0;border:0}
+.expanded aside,.expanded main>nav{display:none}
+.expanded #viewport{height:100vh}
