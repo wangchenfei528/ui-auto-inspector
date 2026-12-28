@@ -34,7 +34,7 @@ function typeIcon(bug){return bug?'<b style="color:#ff7575">'+icon('bug-square-f
 function card(id,done){
  const status=done?3:[1,5].includes(id)?2:1
  if((statusFilter&&statusFilter!==status)||!('WYB-805 '+state.titles[id]).toLowerCase().includes(query.value.toLowerCase()))return ''
- return `<article data-id="${id}" class="s${status}"><div>${type(id)} WYB–805<img src="assets/${id%7}.png"></div><p>${escapeText(state.titles[id])}</p><footer><em>${['','新提交','进行中','已完成'][status]}</em><small>${icon('comment')} 1</small><small>${icon('attachment')} 2</small></footer></article>`
+ return `<article data-id="${id}" class="s${status}"><div>${type(id)} WYB–805<img src="assets/${id%7}.png"></div><p class="${state.titles[id].replace(/\s/g,'')==='UI交互2.0布局调整'?'layout-title':''}">${escapeText(state.titles[id])}</p><footer><em>${['','新提交','进行中','已完成'][status]}</em><small>${icon('comment')} 1</small><small>${icon('attachment')} 2</small></footer></article>`
 }
 function save(){localStorage.kanban=JSON.stringify(state)}
 function add(r,bug=false){
