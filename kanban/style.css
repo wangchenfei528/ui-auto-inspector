@@ -37,3 +37,5 @@
 #toolbar > #query + svg + i{height:20px}
 article.s2[data-id="5"] > footer > em{background-color:#f6c659}
 article > .layout-title{color:#666666}
+#topbar>span.active{position:relative;border-bottom-color:transparent}
+#topbar>span.active::after{content:"";position:absolute;inset:auto 1px -2px;height:2px;background:currentColor;pointer-events:none}
