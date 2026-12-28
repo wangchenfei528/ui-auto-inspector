@@ -33,3 +33,5 @@
 .head button.maximize{width:52px;margin-left:-52px;justify-content:center;padding:0;border:0;border-left:1px solid #eee}
 .expanded aside,.expanded main>nav{display:none}
 .expanded #viewport{height:100vh}
+
+#toolbar > #query + svg + i{height:20px}
