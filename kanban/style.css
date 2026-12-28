@@ -35,3 +35,4 @@
 .expanded #viewport{height:100vh}
 
 #toolbar > #query + svg + i{height:20px}
+article.s2[data-id="5"] > footer > em{background-color:#f6c659}
